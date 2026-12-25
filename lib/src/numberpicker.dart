@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:infinite_listview/infinite_listview.dart';
@@ -88,13 +90,16 @@ class NumberPicker extends StatefulWidget {
 
 class _NumberPickerState extends State<NumberPicker> {
   late ScrollController _scrollController;
+  Timer? _centerTimer;
 
   @override
   void initState() {
     super.initState();
-    final initialOffset = (widget.value - widget.minValue) ~/ widget.step * itemExtent;
+    final initialOffset =
+        (widget.value - widget.minValue) ~/ widget.step * itemExtent;
     if (widget.infiniteLoop) {
-      _scrollController = InfiniteScrollController(initialScrollOffset: initialOffset);
+      _scrollController =
+          InfiniteScrollController(initialScrollOffset: initialOffset);
     } else {
       _scrollController = ScrollController(initialScrollOffset: initialOffset);
     }
@@ -108,7 +113,8 @@ class _NumberPickerState extends State<NumberPicker> {
     } else {
       indexOfMiddleElement = indexOfMiddleElement.clamp(0, itemCount - 1);
     }
-    final intValueInTheMiddle = _intValueFromIndex(indexOfMiddleElement + additionalItemsOnEachSide);
+    final intValueInTheMiddle =
+        _intValueFromIndex(indexOfMiddleElement + additionalItemsOnEachSide);
 
     if (widget.value != intValueInTheMiddle) {
       widget.onChanged(intValueInTheMiddle);
@@ -116,9 +122,10 @@ class _NumberPickerState extends State<NumberPicker> {
         HapticFeedback.selectionClick();
       }
     }
-    Future.delayed(
-      Duration(milliseconds: 100),
-      () => _maybeCenterValue(),
+    _centerTimer?.cancel();
+    _centerTimer = Timer(
+      const Duration(milliseconds: 100),
+      _maybeCenterValue,
     );
   }
 
@@ -127,20 +134,23 @@ class _NumberPickerState extends State<NumberPicker> {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.value != widget.value) {
       _maybeCenterValue();
-    } else if (oldWidget.minValue != widget.minValue || oldWidget.maxValue != widget.maxValue) {
+    } else if (oldWidget.minValue != widget.minValue ||
+        oldWidget.maxValue != widget.maxValue) {
       _maybeCenterValue(onlyMinMaxChanged: true);
     }
   }
 
   @override
   void dispose() {
+    _centerTimer?.cancel();
     _scrollController.dispose();
     super.dispose();
   }
 
   bool get isScrolling => _scrollController.position.isScrollingNotifier.value;
 
-  double get itemExtent => widget.axis == Axis.vertical ? widget.itemHeight : widget.itemWidth;
+  double get itemExtent =>
+      widget.axis == Axis.vertical ? widget.itemHeight : widget.itemWidth;
 
   int get itemCount => (widget.maxValue - widget.minValue) ~/ widget.step + 1;
 
@@ -151,41 +161,52 @@ class _NumberPickerState extends State<NumberPicker> {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      width: widget.axis == Axis.vertical ? widget.itemWidth : widget.itemCount * widget.itemWidth,
-      height: widget.axis == Axis.vertical ? widget.itemCount * widget.itemHeight : widget.itemHeight,
+      width: widget.axis == Axis.vertical
+          ? widget.itemWidth
+          : widget.itemCount * widget.itemWidth,
+      height: widget.axis == Axis.vertical
+          ? widget.itemCount * widget.itemHeight
+          : widget.itemHeight,
       child: NotificationListener<ScrollEndNotification>(
         onNotification: (not) {
           if (not.dragDetails?.primaryVelocity == 0) {
             widget.onStop?.call();
-            Future.microtask(() => _maybeCenterValue());
+            Future.microtask(() {
+              if (mounted) _maybeCenterValue();
+            });
           }
           return true;
         },
-        child: Stack(
-          children: [
-            _NumberPickerSelectedItemDecoration(
-              axis: widget.axis,
-              itemExtent: itemExtent,
-              decoration: widget.decoration,
-            ),
-            if (widget.infiniteLoop)
-              InfiniteListView.builder(
-                scrollDirection: widget.axis,
-                controller: _scrollController as InfiniteScrollController,
+        child: ScrollConfiguration(
+          // A picker has no use for overscroll glow or desktop scrollbars.
+          behavior: ScrollConfiguration.of(context)
+              .copyWith(overscroll: false, scrollbars: false),
+          child: Stack(
+            children: [
+              _NumberPickerSelectedItemDecoration(
+                axis: widget.axis,
                 itemExtent: itemExtent,
-                itemBuilder: _itemBuilder,
-                padding: EdgeInsets.zero,
-              )
-            else
-              ListView.builder(
-                itemCount: listItemsCount,
-                scrollDirection: widget.axis,
-                controller: _scrollController,
-                itemExtent: itemExtent,
-                itemBuilder: _itemBuilder,
-                padding: EdgeInsets.zero,
+                decoration: widget.decoration,
               ),
-          ],
+              if (widget.infiniteLoop)
+                InfiniteListView.builder(
+                  scrollDirection: widget.axis,
+                  controller: _scrollController as InfiniteScrollController,
+                  itemExtent: itemExtent,
+                  itemBuilder: _itemBuilder,
+                  padding: EdgeInsets.zero,
+                )
+              else
+                ListView.builder(
+                  itemCount: listItemsCount,
+                  scrollDirection: widget.axis,
+                  controller: _scrollController,
+                  itemExtent: itemExtent,
+                  itemBuilder: _itemBuilder,
+                  padding: EdgeInsets.zero,
+                ),
+            ],
+          ),
         ),
       ),
     );
@@ -195,24 +216,26 @@ class _NumberPickerState extends State<NumberPicker> {
     final themeData = Theme.of(context);
     final defaultStyle = widget.textStyle ?? themeData.textTheme.bodyMedium;
     final selectedStyle = widget.selectedTextStyle ??
-        themeData.textTheme.headlineSmall?.copyWith(color: themeData.colorScheme.secondary);
+        themeData.textTheme.headlineSmall
+            ?.copyWith(color: themeData.colorScheme.secondary);
 
     final value = _intValueFromIndex(index % itemCount);
     final isExtra = !widget.infiniteLoop &&
-        (index < additionalItemsOnEachSide || index >= listItemsCount - additionalItemsOnEachSide);
+        (index < additionalItemsOnEachSide ||
+            index >= listItemsCount - additionalItemsOnEachSide);
     final itemStyle = value == widget.value ? selectedStyle : defaultStyle;
 
     final child = isExtra
         ? SizedBox.shrink()
         : InkWell(
-        onTap: () {
-          widget.onChanged(value);
-        },
-        child: Text(
-          _getDisplayedValue(value),
-          style: itemStyle,
-        ),
-    );
+            onTap: () {
+              widget.onChanged(value);
+            },
+            child: Text(
+              _getDisplayedValue(value),
+              style: itemStyle,
+            ),
+          );
 
     return Container(
       width: widget.itemWidth,
@@ -223,8 +246,9 @@ class _NumberPickerState extends State<NumberPicker> {
   }
 
   String _getDisplayedValue(int value) {
-    final text =
-        widget.zeroPad ? value.toString().padLeft(widget.maxValue.toString().length, '0') : value.toString();
+    final text = widget.zeroPad
+        ? value.toString().padLeft(widget.maxValue.toString().length, '0')
+        : value.toString();
     if (widget.textMapper != null) {
       return widget.textMapper!(text);
     } else {
@@ -239,6 +263,7 @@ class _NumberPickerState extends State<NumberPicker> {
   }
 
   void _maybeCenterValue({bool onlyMinMaxChanged = false}) {
+    if (!mounted) return;
     if (_scrollController.hasClients && !isScrolling) {
       int diff = widget.value - widget.minValue;
       int index = diff ~/ widget.step;
