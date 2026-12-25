@@ -227,14 +227,9 @@ class _NumberPickerState extends State<NumberPicker> {
 
     final child = isExtra
         ? SizedBox.shrink()
-        : InkWell(
-            onTap: () {
-              widget.onChanged(value);
-            },
-            child: Text(
-              _getDisplayedValue(value),
-              style: itemStyle,
-            ),
+        : Text(
+            _getDisplayedValue(value),
+            style: itemStyle,
           );
 
     return Container(
