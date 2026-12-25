@@ -1,4 +1,27 @@
-# NumberPicker [![Build Status](https://travis-ci.org/MarcinusX/NumberPicker.svg?branch=master)](https://travis-ci.org/MarcinusX/NumberPicker) [![Coverage Status](https://coveralls.io/repos/github/MarcinusX/NumberPicker/badge.svg?branch=master)](https://coveralls.io/github/MarcinusX/NumberPicker?branch=CI)
+# numberpicker_ce
+
+[![pub package](https://img.shields.io/pub/v/numberpicker_ce.svg)](https://pub.dev/packages/numberpicker_ce)
+
+A maintained fork of [numberpicker](https://pub.dev/packages/numberpicker) by Marcin Szałek, which has not been released since April 2023. Same API.
+
+## Switching from numberpicker
+
+```yaml
+dependencies:
+  numberpicker_ce: ^2.2.0
+```
+
+```dart
+import 'package:numberpicker_ce/numberpicker.dart';
+```
+
+## What's new in this fork
+
+- `onStop` callback, called when the user stops scrolling (#155 by @DarienRomero)
+- Selection decoration is drawn below the number, not over it (#147 by @AishaTariq)
+- Picker re-centers correctly when `minValue` / `maxValue` change (#144 by @moderateroni)
+- Builds on Flutter 3.22+ (#151 by @prologikus)
+- No timers left running after the picker is removed, no overscroll glow or scrollbars inside the spinner
 
 NumberPicker is a custom widget designed for choosing an integer or decimal number by scrolling spinners.
 
@@ -32,3 +55,15 @@ class __IntegerExampleState extends State<_IntegerExample> {
   }
 }
 ```
+
+
+## FAQ
+
+**Is numberpicker still maintained?**
+The original `numberpicker` package has not had a release since 2023. `numberpicker_ce` is a maintained fork with the same API.
+
+**How do I know when the user stopped scrolling?**
+Use `onStop`, it is called when scrolling ends. `onChanged` is still called for every value.
+
+**Where do I report bugs?**
+On the [issue tracker](https://github.com/Munawer-Ali/numberpicker_ce/issues).

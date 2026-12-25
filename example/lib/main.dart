@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:numberpicker/numberpicker.dart';
+import 'package:numberpicker_ce/numberpicker.dart';
 
 void main() {
   runApp(new ExampleApp());

@@ -1,3 +1,14 @@
+## [2.2.0]
+
+First release as `numberpicker_ce`, a maintained fork of `numberpicker` 2.1.2.
+
+* Requires Dart 3.4 / Flutter 3.22 (#151 by @prologikus).
+* `onStop` callback when the user stops dragging (#155 by @DarienRomero).
+* Decoration drawn below the number (#147 by @AishaTariq).
+* Correct focus when min or max value changes (#144 by @moderateroni).
+* Centering timer is debounced and cancelled on dispose.
+* No overscroll glow or scrollbars inside the picker.
+
 # Changelog
 
 ## [2.1.2]

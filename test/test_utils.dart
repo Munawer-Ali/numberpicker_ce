@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:numberpicker/numberpicker.dart';
+import 'package:numberpicker_ce/numberpicker.dart';
 
 Decoration decoration = BoxDecoration(
   border: Border(

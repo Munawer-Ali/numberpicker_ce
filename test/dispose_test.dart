@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:numberpicker/numberpicker.dart';
+import 'package:numberpicker_ce/numberpicker.dart';
 
 void main() {
   testWidgets('removing the picker while it scrolls does not throw',

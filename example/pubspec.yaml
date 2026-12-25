@@ -1,13 +1,14 @@
 name: example1
+publish_to: none
 description: A new Flutter project.
 
 environment:
-  sdk: '>=2.12.0 <3.0.0'
+  sdk: ^3.4.0
 
 dependencies:
   flutter:
     sdk: flutter
-  numberpicker:
+  numberpicker_ce:
     path: ../
 
 flutter:
