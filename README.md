@@ -4,11 +4,13 @@
 
 A maintained fork of [numberpicker](https://pub.dev/packages/numberpicker) by Marcin Szałek, which has not been released since April 2023. Same API.
 
+<img src="https://raw.githubusercontent.com/Munawer-Ali/numberpicker_ce/main/screenshots/numberpicker.png" width="360" alt="Vertical, horizontal and decimal NumberPicker" />
+
 ## Switching from numberpicker
 
 ```yaml
 dependencies:
-  numberpicker_ce: ^2.2.0
+  numberpicker_ce: ^2.2.2
 ```
 
 ```dart

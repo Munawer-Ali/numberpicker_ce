@@ -1,12 +1,13 @@
 name: numberpicker_ce
-version: 2.2.1
+version: 2.2.2
 repository: https://github.com/Munawer-Ali/numberpicker_ce
 issue_tracker: https://github.com/Munawer-Ali/numberpicker_ce/issues
 topics:
   - picker
-  - number
-  - spinner
+  - number-picker
   - input
+  - form
+  - ui
 description: >-
   Maintained fork of numberpicker. Flutter number picker widget: choose integers or decimals by scrolling a spinner, vertical or horizontal, with infinite loop.
 
@@ -25,3 +26,7 @@ flutter:
 dev_dependencies:
   flutter_test:
     sdk: flutter
+
+screenshots:
+  - description: 'Vertical, horizontal and decimal NumberPicker'
+    path: screenshots/numberpicker.png
