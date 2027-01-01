@@ -2,6 +2,7 @@ import 'dart:async';
 
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/services.dart';
 import 'package:infinite_listview/infinite_listview.dart';
 
@@ -179,9 +180,13 @@ class _NumberPickerState extends State<NumberPicker> {
           return true;
         },
         child: ScrollConfiguration(
-          // A picker has no use for overscroll glow or desktop scrollbars.
-          behavior: ScrollConfiguration.of(context)
-              .copyWith(overscroll: false, scrollbars: false),
+          // No overscroll glow or desktop scrollbars, and mice can drag it
+          // on web and desktop like a finger does on mobile.
+          behavior: ScrollConfiguration.of(context).copyWith(
+            overscroll: false,
+            scrollbars: false,
+            dragDevices: PointerDeviceKind.values.toSet(),
+          ),
           child: Stack(
             children: [
               _NumberPickerSelectedItemDecoration(
