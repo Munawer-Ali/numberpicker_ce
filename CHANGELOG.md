@@ -1,3 +1,7 @@
+## [2.2.3]
+
+* Mouse and trackpad can drag the picker on web and desktop (#118).
+
 ## [2.2.2]
 
 * Screenshot on pub.dev and in the README, topics for pub.dev search.

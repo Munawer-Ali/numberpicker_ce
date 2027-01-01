@@ -10,7 +10,7 @@ A maintained fork of [numberpicker](https://pub.dev/packages/numberpicker) by Ma
 
 ```yaml
 dependencies:
-  numberpicker_ce: ^2.2.2
+  numberpicker_ce: ^2.2.3
 ```
 
 ```dart
